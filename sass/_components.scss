@@ -1,0 +1,42 @@
+@use 'colors';
+
+/* rekkefølge på deklarering er viktig */
+@mixin colorTemplate($BGcolor, $BorderColor, $TextColor){
+    background-color: $BGcolor;
+    border-color: $BorderColor;
+    color: $TextColor;
+}
+
+
+%box-shadow{
+    box-shadow: 10px 10px 20px colors.$lightGray-color;
+}
+
+.card{
+    border: 1px solid colors.$lightGray-color;
+    padding: 1rem;
+    flex: 1 1 calc(31% - 20px);
+    min-width: 250px;
+    border-radius: 5px;
+
+    @extend %box-shadow;
+    
+}
+
+
+
+.success{
+    @extend .card;
+    @include colorTemplate(colors.$succsessBGcolor, colors.$succsessBorderColor , colors.$succsessTextColor );
+ 
+}
+
+.warning{
+    @extend .card;
+    @include colorTemplate(colors.$warningBGcolor, colors.$warningBorderColor , colors.$warningTextColor );
+} 
+
+.error{
+    @extend .card;
+    @include colorTemplate(colors.$errorBGcolor, colors.$errorBorderColor , colors.$errorTextColor );
+}
